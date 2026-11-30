@@ -1,11 +1,11 @@
 ---
 name: spacelift
-description: Use when working with Spacelift - managing stacks, runs, modules, policies, spaces, contexts, worker pools, blueprints, VCS/cloud integrations, role bindings, audit trail, scheduled runs/tasks; or managing actual infrastructure via intent (create/update/delete/refresh/import resources, intent projects). Wraps the spacelift-local MCP (discover/query/mutate/provider/intent tools). Trigger on terms - spacelift, stack, run, intent, IaC platform, GraphQL Spacelift API, infrastructure resource lifecycle, deploy, provision, tear down, OpenTofu, Terraform managed by Spacelift, Terragrunt, Pulumi.
+description: Use when working with Spacelift - managing stacks, runs, modules, policies, spaces, contexts, worker pools, blueprints, VCS/cloud integrations, role bindings, audit trail, scheduled runs/tasks; or managing actual infrastructure via intent (create/update/delete/refresh/import resources, intent projects). Wraps the hosted Spacelift MCP (discover/query/mutate/provider/intent and policy tools). Trigger on terms - spacelift, stack, run, intent, IaC platform, GraphQL Spacelift API, infrastructure resource lifecycle, deploy, provision, tear down, OpenTofu, Terraform managed by Spacelift, Terragrunt, Pulumi.
 ---
 
 # Spacelift
 
-Procedural guide for the spacelift MCP. Two surfaces share one MCP - the Spacelift control plane (GraphQL: stacks, runs, policies, spaces, integrations) and Intent (lifecycle of actual cloud resources via OpenTofu providers). Most tasks touch both.
+Procedural guide for the hosted Spacelift MCP. Two surfaces share one MCP - the Spacelift control plane (GraphQL: stacks, runs, policies, spaces, integrations) and Intent (lifecycle of actual cloud resources via OpenTofu providers). Most tasks touch both.
 
 ## Tool map
 

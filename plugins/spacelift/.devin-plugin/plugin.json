@@ -1,0 +1,19 @@
+{
+  "name": "spacelift",
+  "version": "0.1.3",
+  "description": "Procedural guide and references for working with Spacelift through the hosted Spacelift MCP server: stacks, runs, policies, spaces, integrations, and infrastructure lifecycle management through Intent.",
+  "author": {
+    "name": "Spacelift"
+  },
+  "homepage": "https://github.com/banyanai/spacelift-devin-plugins",
+  "repository": "https://github.com/banyanai/spacelift-devin-plugins",
+  "license": "MIT",
+  "keywords": [
+    "spacelift",
+    "iac",
+    "opentofu",
+    "terraform",
+    "intent",
+    "mcp"
+  ]
+}
