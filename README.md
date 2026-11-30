@@ -1,50 +1,56 @@
-# Spacelift AI Plugins
+# Spacelift Devin Plugins
 
-A [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugin-marketplaces) maintained by [Spacelift](https://spacelift.io). It distributes skills, agents, and commands for working with the Spacelift platform and the infrastructure it manages (OpenTofu / Terraform / Terragrunt / Pulumi).
+A [Devin plugin](https://docs.devin.ai/cli/extensibility/plugins/overview) repository for working with [Spacelift](https://spacelift.io) and the infrastructure it manages (OpenTofu / Terraform / Terragrunt / Pulumi).
 
 ## Installing
 
-Inside Claude Code:
+Install the repository's meta-plugin to install every required plugin in this collection:
 
-```text
-/plugin marketplace add spacelift-io/claude-plugins
-/plugin install spacelift@spacelift
+```bash
+devin plugins install banyanai/spacelift-devin-plugins
 ```
 
-After installation, the bundled skills are auto-discovered by Claude Code. The `spacelift` skill activates on prompts that mention Spacelift concepts (stacks, runs, policies, spaces, intent, etc.).
+To install only the Spacelift plugin, reference its subdirectory:
+
+```bash
+devin plugins install banyanai/spacelift-devin-plugins#plugins/spacelift
+```
+
+The plugin declares the hosted Spacelift MCP server for the `lotus` account at `https://lotus.app.spacelift.io/mcp`. Devin uses browser-based OAuth for that server; each user signs in with their own Spacelift account because the server declaration sets `tokenScope` to `user`.
 
 ## Plugins
 
 | Plugin | Description |
 |---|---|
-| [`spacelift`](./plugins/spacelift) | Procedural guide and references for the [`spacelift-local`](https://github.com/spacelift-io/spacelift-mcp) MCP server - manage stacks, runs, policies, spaces, integrations, and the lifecycle of cloud resources through Intent. |
+| [`spacelift`](./plugins/spacelift) | Procedural guide and references for the hosted Spacelift MCP server: manage stacks, runs, policies, spaces, integrations, and the lifecycle of cloud resources through Intent. |
 
 ## Repository layout
 
-```
+```text
 .
-├── .claude-plugin/
-│   └── marketplace.json       # Marketplace manifest (lists every plugin in this repo)
+├── .devin-plugin/
+│   └── plugin.json              # Root meta-plugin; requires plugins/spacelift
 ├── plugins/
 │   └── spacelift/
-│       ├── .claude-plugin/
-│       │   └── plugin.json    # Plugin manifest
+│       ├── .devin-plugin/
+│       │   └── plugin.json      # Native Devin plugin manifest
+│       ├── .mcp.json            # Hosted Spacelift MCP server declaration
 │       └── skills/
-│           └── spacelift/     # Auto-loaded as the `spacelift` skill
-│               ├── SKILL.md
-│               ├── references/
-│               └── examples/
+│           ├── spacelift/
+│           └── spacelift-policy-writer/
 ├── LICENSE
 └── README.md
 ```
+
+The repository also retains the original Claude Code plugin manifests for compatibility, but `.devin-plugin/plugin.json` is the authoritative Devin manifest where both exist.
 
 ## Contributing
 
 To add a new plugin:
 
-1. Create a directory under `plugins/<name>/` with a `.claude-plugin/plugin.json`.
-2. Add skills under `plugins/<name>/skills/<skill-name>/SKILL.md`, agents under `plugins/<name>/agents/`, commands under `plugins/<name>/commands/`, and so on.
-3. Register the new plugin in `.claude-plugin/marketplace.json`.
+1. Create a directory under `plugins/<name>/` with `.devin-plugin/plugin.json`.
+2. Add skills under `plugins/<name>/skills/<skill-name>/SKILL.md` and any optional rules, hooks, or MCP declarations using the [Devin plugin format](https://docs.devin.ai/cli/extensibility/plugins/overview).
+3. Add the plugin to the root meta-plugin's `requiredPlugins` or `optionalPlugins` list.
 
 ## License
 

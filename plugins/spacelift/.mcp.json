@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "spacelift": {
+      "url": "https://lotus.app.spacelift.io/mcp",
+      "tokenScope": "user",
+      "description": "Spacelift hosted MCP for the lotus account: stacks, runs, plans, policies, and Intent."
+    }
+  }
+}

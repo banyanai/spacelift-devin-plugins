@@ -10,8 +10,8 @@
     {
       "name": "spacelift",
       "source": "./plugins/spacelift",
-      "description": "Procedural guide and references for working with Spacelift via the spacelift-local MCP - manage stacks, runs, policies, spaces, integrations, and the lifecycle of cloud resources through Intent (OpenTofu/Terraform).",
-      "version": "0.1.2",
+      "description": "Procedural guide and references for working with Spacelift via the hosted Spacelift MCP - manage stacks, runs, policies, spaces, integrations, and the lifecycle of cloud resources through Intent (OpenTofu/Terraform).",
+      "version": "0.1.3",
       "category": "infrastructure",
       "tags": [
         "spacelift",

@@ -1,0 +1,25 @@
+{
+  "name": "spacelift-devin-plugins",
+  "version": "0.1.0",
+  "description": "Meta-plugin that installs Banyan's Spacelift plugin collection for Devin.",
+  "author": {
+    "name": "Banyan"
+  },
+  "homepage": "https://github.com/banyanai/spacelift-devin-plugins",
+  "repository": "https://github.com/banyanai/spacelift-devin-plugins",
+  "license": "MIT",
+  "keywords": [
+    "spacelift",
+    "iac",
+    "devin",
+    "mcp"
+  ],
+  "skills": [],
+  "requiredPlugins": [
+    {
+      "source": "git-subdir",
+      "url": "https://github.com/banyanai/spacelift-devin-plugins.git",
+      "path": "plugins/spacelift"
+    }
+  ]
+}
