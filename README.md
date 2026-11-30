@@ -18,6 +18,8 @@ devin plugins install banyanai/spacelift-devin-plugins#plugins/spacelift
 
 The plugin declares the hosted Spacelift MCP server for the `lotus` account at `https://lotus.app.spacelift.io/mcp`. Devin uses browser-based OAuth for that server; each user signs in with their own Spacelift account because the server declaration sets `tokenScope` to `user`.
 
+Spacelift does not yet include Devin's OAuth callback host in its built-in client list. Before connecting, a Spacelift account admin must open **Organization settings → OAuth redirect allowlist** in Spacelift and add `api.devin.ai`. Devin's callback URL is `https://api.devin.ai/mcp/oauth/callback`. Once the host is allowlisted, Spacelift's dynamic client registration handles the OAuth client; no pre-registered client ID or secret is needed.
+
 ## Plugins
 
 | Plugin | Description |
